@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>app.contax.ios.refresh</string>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Contax</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.contax.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>contax</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CKSharingSupported</key>
+	<true/>
+	<key>GoogleOAuthClientID</key>
+	<string></string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>whatsapp</string>
+		<string>instagram</string>
+		<string>linkedin</string>
+		<string>twitter</string>
+		<string>tg</string>
+		<string>fb</string>
+		<string>mailto</string>
+		<string>sms</string>
+	</array>
+	<key>MSGraphClientID</key>
+	<string></string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Contax reads and writes NFC business cards.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_contax-card._tcp</string>
+		<string>_contax-card._udp</string>
+	</array>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Contax shows who you're meeting next and can import event attendees as contacts.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Contax shows who you're meeting next and can import event attendees as contacts.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Contax uses the camera to scan business cards and take contact photos.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Contax reads and updates your contacts so your people stay in sync with the Contacts app.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Contax can lock your contacts behind Face ID.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Contax uses the local network to swap contact cards with people nearby.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Contax can remember where you met someone when you add them.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Hold to talk to add someone you just met.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Contax can keep your follow-up reminders in the Reminders app.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Contax turns what you say into a new contact, on your device.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
+	<false/>
+	<key>NSUbiquitousContainers</key>
+	<dict>
+		<key>iCloud.app.contax</key>
+		<dict>
+			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
+			<true/>
+			<key>NSUbiquitousContainerName</key>
+			<string>Contax</string>
+			<key>NSUbiquitousContainerSupportedFolderLevels</key>
+			<string>Any</string>
+		</dict>
+	</dict>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>app.contax.ios.viewPerson</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+		<string>fetch</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

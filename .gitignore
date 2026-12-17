@@ -47,3 +47,10 @@ playground.xcworkspace
 # https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
 #
 Pods/
+
+## Local
+.DS_Store
+.claude/settings.local.json
+*.xcodeproj/xcuserdata/
+proxy/node_modules/
+proxy/.wrangler/

@@ -1,0 +1,25 @@
+name = "contax-enrich"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+# Custom domain once contax.app is on Cloudflare:
+# routes = [{ pattern = "enrich.contax.app", custom_domain = true }]
+workers_dev = true
+
+[vars]
+BUNDLE_ID = "app.contax.ios"
+PREMIUM_PRODUCT_IDS = "app.contax.premium.monthly,app.contax.premium.yearly"
+DAILY_LIMIT = "40"
+# Development builds get DeviceCheck tokens from Apple's development environment. Switch to "production" for release.
+APPLE_ENV = "development"
+ALLOW_UNVERIFIED_DEVICES = "false"
+# Pre-launch: no App Store products yet. Set to "true" before release.
+PREMIUM_REQUIRED = "false"
+DEVICECHECK_KEY_ID = "DG272RDVTB"
+APPLE_TEAM_ID = "53V77FW565"
+
+[[kv_namespaces]]
+binding = "QUOTA"
+id = "9cd906dec15b4ab28759a8e279c949e7"
+
+# Secrets (set with `npx wrangler secret put NAME`):
+#   EXA_API_KEY, DEVICECHECK_PRIVATE_KEY
