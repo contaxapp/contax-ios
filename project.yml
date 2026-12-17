@@ -1,0 +1,540 @@
+name: Contax
+options:
+  bundleIdPrefix: app.contax
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  xcodeVersion: "26.0"
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
+  MLXSwiftExamples:
+    url: https://github.com/ml-explore/mlx-swift-examples
+    exactVersion: 2.29.1
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 53V77FW565
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+targets:
+  Contax:
+    type: application
+    platform: iOS
+    sources:
+      - path: Contax
+      - path: Shared
+      - path: SharedIntents
+    dependencies:
+      - target: ContaxWidgets
+      - target: ContaxClip
+      - target: ContaxShare
+      - target: ContaxCallDirectory
+      - sdk: CloudKit.framework
+      - sdk: StoreKit.framework
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebaseAI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios
+        PRODUCT_NAME: Contax
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACOS_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_ENTITLEMENTS: Contax/Resources/Contax.entitlements
+    entitlements:
+      path: Contax/Resources/Contax.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.devicecheck.appattest-environment: development
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.app.contax
+          # Full-content message store (Contax for Mac), kept apart from contacts.
+          - iCloud.app.contax.messages
+        com.apple.developer.icloud-services:
+          - CloudKit
+          - CloudDocuments
+        com.apple.developer.ubiquity-container-identifiers:
+          - iCloud.app.contax
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+        com.apple.security.application-groups:
+          - group.app.contax
+        # The message key arrives from the Mac through iCloud Keychain in this shared group.
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)app.contax.ios
+          - $(AppIdentifierPrefix)app.contax.shared
+        com.apple.developer.applesignin:
+          - Default
+        com.apple.developer.associated-domains:
+          - appclips:contax.app
+        com.apple.developer.nfc.readersession.formats:
+          - NDEF
+          - TAG
+    info:
+      path: Contax/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Contax
+        LSApplicationCategoryType: public.app-category.productivity
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - remote-notification
+          - fetch
+        CKSharingSupported: true
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: false
+        NSRemindersFullAccessUsageDescription: Contax can keep your follow-up reminders in the Reminders app.
+        NSSpeechRecognitionUsageDescription: Contax turns what you say into a new contact, on your device.
+        NSMicrophoneUsageDescription: Hold to talk to add someone you just met.
+        NSLocalNetworkUsageDescription: Contax uses the local network to swap contact cards with people nearby.
+        NSBonjourServices:
+          - _contax-card._tcp
+          - _contax-card._udp
+        NSUbiquitousContainers:
+          iCloud.app.contax:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Contax
+            NSUbiquitousContainerSupportedFolderLevels: Any
+        ITSAppUsesNonExemptEncryption: false
+        NSContactsUsageDescription: Contax reads and updates your contacts so your people stay in sync with the Contacts app.
+        NSCameraUsageDescription: Contax uses the camera to scan business cards and take contact photos.
+        NSLocationWhenInUseUsageDescription: Contax can remember where you met someone when you add them.
+        NSCalendarsFullAccessUsageDescription: Contax shows who you're meeting next and can import event attendees as contacts.
+        NSCalendarsUsageDescription: Contax shows who you're meeting next and can import event attendees as contacts.
+        NSFaceIDUsageDescription: Contax can lock your contacts behind Face ID.
+        NFCReaderUsageDescription: Contax reads and writes NFC business cards.
+        BGTaskSchedulerPermittedIdentifiers:
+          - app.contax.ios.refresh
+        LSApplicationQueriesSchemes:
+          - whatsapp
+          - instagram
+          - linkedin
+          - twitter
+          - tg
+          - fb
+          - mailto
+          - sms
+        CFBundleURLTypes:
+          - CFBundleURLName: app.contax.ios
+            CFBundleURLSchemes:
+              - contax
+        # OAuth client IDs for email connectors (empty = "not configured in this build").
+        MSGraphClientID: ""
+        GoogleOAuthClientID: ""
+        NSUserActivityTypes:
+          - app.contax.ios.viewPerson
+
+  ContaxWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ContaxWidgets
+      - path: Shared
+      - path: SharedIntents
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios.widgets
+        PRODUCT_NAME: ContaxWidgets
+        CODE_SIGN_ENTITLEMENTS: ContaxWidgets/ContaxWidgets.entitlements
+        SKIP_INSTALL: YES
+    entitlements:
+      path: ContaxWidgets/ContaxWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.contax
+    info:
+      path: ContaxWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Contax Widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  ContaxShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ContaxShare
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios.share
+        PRODUCT_NAME: ContaxShare
+        CODE_SIGN_ENTITLEMENTS: ContaxShare/ContaxShare.entitlements
+        SKIP_INSTALL: YES
+    entitlements:
+      path: ContaxShare/ContaxShare.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.contax
+    info:
+      path: ContaxShare/Info.plist
+      properties:
+        CFBundleDisplayName: Contax
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsImageWithMaxCount: 20
+              NSExtensionActivationSupportsFileWithMaxCount: 10
+              NSExtensionActivationSupportsAttachmentsWithMaxCount: 20
+            IntentsSupported:
+              - INSendMessageIntent
+
+  ContaxCallDirectory:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ContaxCallDirectory
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios.calldirectory
+        PRODUCT_NAME: ContaxCallDirectory
+        CODE_SIGN_ENTITLEMENTS: ContaxCallDirectory/ContaxCallDirectory.entitlements
+        SKIP_INSTALL: YES
+    entitlements:
+      path: ContaxCallDirectory/ContaxCallDirectory.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.contax
+    info:
+      path: ContaxCallDirectory/Info.plist
+      properties:
+        CFBundleDisplayName: Contax Caller ID
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.callkit.call-directory
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).CallDirectoryHandler
+
+  ContaxClip:
+    type: application.on-demand-install-capable
+    platform: iOS
+    sources:
+      - path: ContaxClip
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios.Clip
+        PRODUCT_NAME: ContaxClip
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_ENTITLEMENTS: ContaxClip/ContaxClip.entitlements
+    entitlements:
+      path: ContaxClip/ContaxClip.entitlements
+      properties:
+        com.apple.developer.parent-application-identifiers:
+          - $(AppIdentifierPrefix)app.contax.ios
+        com.apple.developer.associated-domains:
+          - appclips:contax.app
+    info:
+      path: ContaxClip/Info.plist
+      properties:
+        CFBundleDisplayName: Contax
+        UILaunchScreen: {}
+        NSContactsUsageDescription: Save the shared contact to your Contacts.
+        NSAppClip:
+          NSAppClipRequestEphemeralUserNotification: false
+          NSAppClipRequestLocationConfirmation: false
+
+  ContaxMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ContaxMac
+      - path: Shared
+      - path: Contax/Persistence
+      - path: Contax/Sync
+      - path: Contax/Services
+        excludes:
+          - Communicator.swift
+          - BackgroundRefresh.swift
+          - ExtensionBridge.swift
+          - Cloud/**
+          - Intelligence/**
+          - Enrichment/**
+      - path: Contax/Resources/PhoneCodes.json
+        buildPhase: resources
+    dependencies:
+      - target: ContaxMacWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios
+        PRODUCT_NAME: Contax
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: ContaxMac/ContaxMac.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+    entitlements:
+      path: ContaxMac/ContaxMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.personal-information.addressbook: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.personal-information.location: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.device.camera: true
+        com.apple.developer.aps-environment: development
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.app.contax
+        com.apple.developer.icloud-services:
+          - CloudKit
+          - CloudDocuments
+        com.apple.developer.ubiquity-container-identifiers:
+          - iCloud.app.contax
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+        com.apple.security.application-groups:
+          - group.app.contax
+        com.apple.developer.applesignin:
+          - Default
+    info:
+      path: ContaxMac/Info.plist
+      properties:
+        CFBundleDisplayName: Contax
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: "15.0"
+        NSHumanReadableCopyright: "© Contax"
+        NSContactsUsageDescription: Contax reads and updates your contacts so your people stay in sync with the Contacts app.
+        NSCalendarsFullAccessUsageDescription: Contax shows who you're meeting next and can import event attendees as contacts.
+        NSLocationUsageDescription: Contax can remember where you met someone when you add them.
+        NSCameraUsageDescription: Contax uses the camera to scan business cards.
+        CFBundleURLTypes:
+          - CFBundleURLName: app.contax.ios
+            CFBundleURLSchemes:
+              - contax
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: vCard
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.vcard
+
+  ContaxMacWidgets:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ContaxMacWidgets
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios.macwidgets
+        PRODUCT_NAME: ContaxMacWidgets
+        CODE_SIGN_ENTITLEMENTS: ContaxMacWidgets/ContaxMacWidgets.entitlements
+        SKIP_INSTALL: YES
+    entitlements:
+      path: ContaxMacWidgets/ContaxMacWidgets.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - group.app.contax
+    info:
+      path: ContaxMacWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Contax Widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  ContaxCompanion:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ContaxCompanion
+        excludes:
+          - Tools/**
+          - Models/**
+          - "*.entitlements"
+      - path: Shared
+      - path: Contax/Persistence
+        excludes:
+          - ProposedUpdate.swift
+      # Only what the importer needs; the rest of Sync/Services pulls in UIKit, Firebase, widgets
+      # and notifications. ContaxCompanion/Integration provides a no-op SyncCoordinator.
+      - path: Contax/Sync/ContactMatcher.swift
+      - path: Contax/Sync/ContactLinkStore.swift
+      - path: Contax/Services/Connectors/InteractionImporter.swift
+      - path: Contax/Services/Connectors/ConnectorState.swift
+      - path: Contax/Services/Connectors/WhatsAppKeys.swift
+      - path: Contax/Services/TimeZoneResolver.swift
+      - path: Contax/Services/ImageTools.swift
+      - path: Contax/Resources/PhoneCodes.json
+        buildPhase: resources
+    dependencies:
+      - sdk: CloudKit.framework
+      - sdk: libsqlite3.tbd
+      - package: MLXSwiftExamples
+        product: MLXLLM
+      - package: MLXSwiftExamples
+        product: MLXLMCommon
+    postBuildScripts:
+      - name: Bundle insights model (Release only)
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${CONFIGURATION}" = "Release" ] && [ -d "${SRCROOT}/ContaxCompanion/Models" ]; then
+            mkdir -p "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Models"
+            rsync -a --exclude ".gitignore" "${SRCROOT}/ContaxCompanion/Models/" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Models/"
+          fi
+    settings:
+      base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.companion
+        PRODUCT_NAME: Contax Companion
+        PRODUCT_MODULE_NAME: ContaxCompanion
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: ContaxCompanion/ContaxCompanion.entitlements
+        # Developer ID distribution outside the Mac App Store: hardened runtime, no sandbox.
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+        OTHER_CODE_SIGN_FLAGS: --timestamp
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Developer ID Application
+          PROVISIONING_PROFILE_SPECIFIER: Contax Companion Developer ID
+          # Developer ID builds talk to the production CloudKit / APNs environments.
+          CODE_SIGN_ENTITLEMENTS: ContaxCompanion/ContaxCompanion-Release.entitlements
+    entitlements:
+      path: ContaxCompanion/ContaxCompanion.entitlements
+      properties:
+        com.apple.developer.aps-environment: development
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.app.contax
+          - iCloud.app.contax.messages
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)app.contax.ios
+        com.apple.security.application-groups:
+          - group.app.contax
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)app.contax.shared
+        com.apple.security.personal-information.addressbook: true
+    info:
+      path: ContaxCompanion/Info.plist
+      properties:
+        CFBundleDisplayName: Contax
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: "15.0"
+        NSHumanReadableCopyright: "© Contax"
+        NSContactsUsageDescription: Contax matches the numbers and emails in your Messages and call history to your people.
+
+  ContaxCompanionTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ContaxCompanionTests
+      - path: ContaxCompanion/Readers
+    dependencies:
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.companion.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+
+  ContaxCompanionAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ContaxCompanionAppTests
+    dependencies:
+      - target: ContaxCompanion
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.companion.apptests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Contax Companion.app/Contents/MacOS/Contax Companion"
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  ContaxTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ContaxTests
+    dependencies:
+      - target: Contax
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.contax.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Contax.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Contax
+        BUNDLE_LOADER: $(TEST_HOST)
+
+schemes:
+  Contax:
+    build:
+      targets:
+        Contax: all
+        ContaxTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Contax/Resources/Contax.storekit
+    test:
+      config: Debug
+      targets:
+        - ContaxTests
+    archive:
+      config: Release
+  ContaxMac:
+    build:
+      targets:
+        ContaxMac: all
+    run:
+      config: Debug
+      storeKitConfiguration: Contax/Resources/Contax.storekit
+  ContaxCompanion:
+    build:
+      targets:
+        ContaxCompanion: all
+        ContaxCompanionTests: [test]
+        ContaxCompanionAppTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ContaxCompanionTests
+        - ContaxCompanionAppTests
+    archive:
+      config: Release
+  ContaxClip:
+    build:
+      targets:
+        ContaxClip: all
+    run:
+      config: Debug

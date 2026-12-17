@@ -1,0 +1,1 @@
+App Intents compiled into BOTH the app and the widget extension (interactive widgets, Live Activity buttons, Control Center controls). They may only use Shared/ types and must route data changes through PendingActionQueue.

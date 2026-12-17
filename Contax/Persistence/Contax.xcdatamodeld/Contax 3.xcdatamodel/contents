@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23000" systemVersion="25A0" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="Person" representedClassName="Person" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="givenName" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="middleName" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="familyName" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="nickname" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="jobTitle" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="department" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="organization" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="photoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="thumbnailData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="cardFrontData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="cardBackData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="birthdayDay" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="birthdayMonth" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="birthdayYear" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="city" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="region" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="country" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="countryCode" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="timeZoneID" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="metAt" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="metEvent" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="metDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdLatitude" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdLongitude" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdPlace" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="lastViewedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="lastContactedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="lastInteractionAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="alwaysRemindDates" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isFavorite" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isMe" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isAnonymous" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="expiresAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="reconnectDays" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="snoozedUntil" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="sourceCardID" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sourceCardModifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="importedNote" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="phoneticGivenName" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="phoneticFamilyName" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="pronunciationAudio" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="lastVerifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isArchived" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="addedDateSource" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="importOrder" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="latelySummary" optional="YES" attributeType="String"/>
+        <attribute name="latelyUpdatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="latelySource" optional="YES" attributeType="String"/>
+        <relationship name="phones" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="PhoneNumber" inverseName="person" inverseEntity="PhoneNumber"/>
+        <relationship name="emails" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="EmailAddress" inverseName="person" inverseEntity="EmailAddress"/>
+        <relationship name="addresses" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="PostalAddress" inverseName="person" inverseEntity="PostalAddress"/>
+        <relationship name="socials" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SocialProfile" inverseName="person" inverseEntity="SocialProfile"/>
+        <relationship name="dates" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SignificantDate" inverseName="person" inverseEntity="SignificantDate"/>
+        <relationship name="notes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Note" inverseName="person" inverseEntity="Note"/>
+        <relationship name="interactions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Interaction" inverseName="person" inverseEntity="Interaction"/>
+        <relationship name="reminders" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Reminder" inverseName="person" inverseEntity="Reminder"/>
+        <relationship name="revisions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Revision" inverseName="person" inverseEntity="Revision"/>
+        <relationship name="groups" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ContactGroup" inverseName="members" inverseEntity="ContactGroup"/>
+        <relationship name="facts" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Fact" inverseName="person" inverseEntity="Fact"/>
+        <relationship name="relationships" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Relationship" inverseName="person" inverseEntity="Relationship"/>
+        <relationship name="proposedUpdates" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ProposedUpdate" inverseName="person" inverseEntity="ProposedUpdate"/>
+        <relationship name="photos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="PersonPhoto" inverseName="person" inverseEntity="PersonPhoto"/>
+    </entity>
+    <entity name="PersonPhoto" representedClassName="PersonPhoto" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="imageData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="thumbnailData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="caption" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="takenAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="place" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="assetIdentifier" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="photos" inverseEntity="Person"/>
+    </entity>
+    <entity name="ProposedUpdate" representedClassName="ProposedUpdate" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="field" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="label" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="previousValue" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="suggestedValue" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="source" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sourceDetail" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="statusRaw" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="proposedUpdates" inverseEntity="Person"/>
+    </entity>
+    <entity name="Fact" representedClassName="Fact" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="category" optional="YES" attributeType="String" defaultValueString="other"/>
+        <attribute name="label" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="value" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sortIndex" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="source" optional="YES" attributeType="String"/>
+        <attribute name="insightKind" optional="YES" attributeType="String"/>
+        <attribute name="confidence" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="evidenceDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="status" optional="YES" attributeType="String"/>
+        <attribute name="externalKey" optional="YES" attributeType="String"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="facts" inverseEntity="Person"/>
+    </entity>
+    <entity name="Relationship" representedClassName="Relationship" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kind" optional="YES" attributeType="String" defaultValueString="friend"/>
+        <attribute name="otherPersonID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="otherName" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="note" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="relationships" inverseEntity="Person"/>
+    </entity>
+    <entity name="PhoneNumber" representedClassName="PhoneNumber" syncable="YES">
+        <attribute name="label" optional="YES" attributeType="String" defaultValueString="mobile"/>
+        <attribute name="value" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sortIndex" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="phones" inverseEntity="Person"/>
+    </entity>
+    <entity name="EmailAddress" representedClassName="EmailAddress" syncable="YES">
+        <attribute name="label" optional="YES" attributeType="String" defaultValueString="work"/>
+        <attribute name="value" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sortIndex" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="emails" inverseEntity="Person"/>
+    </entity>
+    <entity name="PostalAddress" representedClassName="PostalAddress" syncable="YES">
+        <attribute name="label" optional="YES" attributeType="String" defaultValueString="home"/>
+        <attribute name="street" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="city" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="state" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="postalCode" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="country" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="isoCountryCode" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sortIndex" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="addresses" inverseEntity="Person"/>
+    </entity>
+    <entity name="SocialProfile" representedClassName="SocialProfile" syncable="YES">
+        <attribute name="service" optional="YES" attributeType="String" defaultValueString="website"/>
+        <attribute name="username" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="urlString" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sortIndex" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="socials" inverseEntity="Person"/>
+    </entity>
+    <entity name="SignificantDate" representedClassName="SignificantDate" syncable="YES">
+        <attribute name="label" optional="YES" attributeType="String" defaultValueString="anniversary"/>
+        <attribute name="day" optional="YES" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="month" optional="YES" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="year" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="sortIndex" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="dates" inverseEntity="Person"/>
+    </entity>
+    <entity name="Note" representedClassName="Note" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="body" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="notes" inverseEntity="Person"/>
+    </entity>
+    <entity name="Interaction" representedClassName="Interaction" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kind" optional="YES" attributeType="String" defaultValueString="note"/>
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="summary" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="relatedPersonID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="source" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="externalID" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="direction" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="messageCount" optional="YES" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="durationSeconds" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="interactions" inverseEntity="Person"/>
+        <fetchIndex name="byExternalID">
+            <fetchIndexElement property="externalID" type="Binary" order="ascending"/>
+        </fetchIndex>
+    </entity>
+    <entity name="Reminder" representedClassName="Reminder" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="title" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="dueDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isDone" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="reminders" inverseEntity="Person"/>
+    </entity>
+    <entity name="Revision" representedClassName="Revision" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="summary" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="snapshot" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="source" optional="YES" attributeType="String" defaultValueString="contax"/>
+        <relationship name="person" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="revisions" inverseEntity="Person"/>
+    </entity>
+    <entity name="ContactGroup" representedClassName="ContactGroup" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="details" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="symbolName" optional="YES" attributeType="String" defaultValueString="person.3.fill"/>
+        <attribute name="colorName" optional="YES" attributeType="String" defaultValueString="teal"/>
+        <attribute name="imageData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="kindRaw" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="accessRank" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="reconnectDays" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="smartRules" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="isPinned" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="eventDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="members" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Person" inverseName="groups" inverseEntity="Person"/>
+    </entity>
+    <entity name="IntroTemplate" representedClassName="IntroTemplate" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="subject" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="body" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="isDefault" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="MeProfile" representedClassName="MeProfile" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="symbolName" optional="YES" attributeType="String" defaultValueString="person.crop.circle"/>
+        <attribute name="includedFields" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="SharedCollection" representedClassName="SharedCollection" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="title" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="kindRaw" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="ownerName" optional="YES" attributeType="String" defaultValueString=""/>
+        <relationship name="cards" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SharedCard" inverseName="collection" inverseEntity="SharedCard"/>
+    </entity>
+    <entity name="SharedCard" representedClassName="SharedCard" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="sourcePersonID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="payload" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="photoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="comment" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="collection" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="SharedCollection" inverseName="cards" inverseEntity="SharedCollection"/>
+    </entity>
+</model>

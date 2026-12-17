@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1420"
-   version = "1.3">
+   LastUpgradeVersion = "2600"
+   version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
-      buildImplicitDependencies = "YES">
+      buildImplicitDependencies = "YES"
+      runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
@@ -14,9 +15,23 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7FD3007324C2BB2A0011CF5C"
+               BlueprintIdentifier = "9E0759B8F82AC5269702E5AF"
                BuildableName = "Contax.app"
                BlueprintName = "Contax"
+               ReferencedContainer = "container:Contax.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8789D5DC6EA4F06F84DC3AC0"
+               BuildableName = "ContaxTests.xctest"
+               BlueprintName = "ContaxTests"
                ReferencedContainer = "container:Contax.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -26,29 +41,32 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      onlyGenerateCoverageForSpecifiedTargets = "NO">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "9E0759B8F82AC5269702E5AF"
+            BuildableName = "Contax.app"
+            BlueprintName = "Contax"
+            ReferencedContainer = "container:Contax.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
       <Testables>
          <TestableReference
-            skipped = "NO">
+            skipped = "NO"
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7FD3008424C2BB2E0011CF5C"
+               BlueprintIdentifier = "8789D5DC6EA4F06F84DC3AC0"
                BuildableName = "ContaxTests.xctest"
                BlueprintName = "ContaxTests"
                ReferencedContainer = "container:Contax.xcodeproj">
             </BuildableReference>
          </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7FD3008F24C2BB2E0011CF5C"
-               BuildableName = "ContaxUITests.xctest"
-               BlueprintName = "ContaxUITests"
-               ReferencedContainer = "container:Contax.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -64,12 +82,17 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7FD3007324C2BB2A0011CF5C"
+            BlueprintIdentifier = "9E0759B8F82AC5269702E5AF"
             BuildableName = "Contax.app"
             BlueprintName = "Contax"
             ReferencedContainer = "container:Contax.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <CommandLineArguments>
+      </CommandLineArguments>
+      <StoreKitConfigurationFileReference
+         identifier = "../../Contax/Resources/Contax.storekit">
+      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -81,7 +104,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7FD3007324C2BB2A0011CF5C"
+            BlueprintIdentifier = "9E0759B8F82AC5269702E5AF"
             BuildableName = "Contax.app"
             BlueprintName = "Contax"
             ReferencedContainer = "container:Contax.xcodeproj">
